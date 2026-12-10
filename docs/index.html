@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Haxball Braia Edition</title>
-<meta name="description" content="HaxBall num app leve feito do zero: lista de salas melhor, criar sala, replays, chat com emojis e visual dourado. Grátis para Windows, Linux e Android.">
+<title>Haxball Braia Edition: o HaxBall em 3D</title>
+<meta name="description" content="O HaxBall que você já joga, agora em 3D: mesmas salas, mesma física e mesmos amigos. App grátis e leve para Windows e Linux; no Android, em 2D.">
 <meta name="theme-color" content="#0a0907">
 <link rel="canonical" href="https://scard35.github.io/Haxball-Braia-edition/">
 <meta property="og:url" content="https://scard35.github.io/Haxball-Braia-edition/">
-<meta property="og:title" content="Haxball Braia Edition">
-<meta property="og:description" content="HaxBall num app leve feito do zero. Grátis para Windows, Linux e Android.">
-<meta property="og:image" content="https://scard35.github.io/Haxball-Braia-edition/img/capa.jpg">
+<meta property="og:title" content="O HaxBall que você já joga, agora em 3D">
+<meta property="og:description" content="Mesmas salas, mesma física, mesmos amigos. Grátis para Windows e Linux.">
+<meta property="og:image" content="https://scard35.github.io/Haxball-Braia-edition/img/capa-3d.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icone-dourado.svg" type="image/svg+xml">
 <link rel="icon" href="img/icone-32.png" sizes="32x32" type="image/png">
@@ -84,7 +84,7 @@
     border: 1px solid var(--linha-forte); backdrop-filter: blur(10px); font-size: 14px; color: var(--apagado); }
   .selo b { color: var(--texto); font-weight: 600; }
   .selo i { width: 8px; height: 8px; border-radius: 50%; background: var(--ouro-claro); box-shadow: 0 0 10px var(--ouro-claro); }
-  h1 { margin: 22px auto 16px; max-width: 16ch; font-family: var(--titulo); font-size: clamp(40px, 7vw, 76px); line-height: 1.02; letter-spacing: -0.5px; text-wrap: balance; }
+  h1 { margin: 22px auto 16px; max-width: 18ch; font-family: var(--titulo); font-size: clamp(40px, 7vw, 76px); line-height: 1.02; letter-spacing: -0.5px; text-wrap: balance; }
   h1 em { font-style: normal; background: var(--marca); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .capa p.sub { margin: 0 auto; max-width: 56ch; color: #ddd3bd; font-size: clamp(17px, 2vw, 20px); text-wrap: pretty; }
   .acoes { position: relative; z-index: 5; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 34px; }
@@ -157,6 +157,29 @@
     }
   }
 
+  /* Comparação 2D e 3D: o controle invisível por cima move a divisa. */
+  .comparar { --corte: 50%; position: relative; margin: 56px auto 0; max-width: 1080px; aspect-ratio: 16 / 9; border-radius: var(--raio); overflow: hidden;
+    border: 1px solid var(--linha-forte); box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6), 0 0 80px rgba(245, 184, 46, 0.12); }
+  .comparar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .comparar .lado-2d { clip-path: inset(0 calc(100% - var(--corte)) 0 0); }
+  .comparar .divisa { position: absolute; inset: 0 auto 0 var(--corte); width: 3px; margin-left: -1.5px; background: var(--ouro); pointer-events: none; }
+  .comparar .divisa svg { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; padding: 10px; translate: -50% -50%; border-radius: 50%; background: var(--ouro); color: #1a1305; }
+  .comparar .etiqueta { position: absolute; top: 14px; padding: 4px 12px; border-radius: 8px; background: rgba(10, 9, 7, 0.8); font-family: var(--titulo); font-weight: 700; font-size: 18px; pointer-events: none; }
+  .comparar .esq { left: 14px; } .comparar .dir { right: 14px; color: var(--ouro); }
+  .comparar input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .comparar:has(input:focus-visible) { outline: 2px solid var(--ouro); outline-offset: 3px; }
+
+  /* Perguntas de quem acha que é outro jogo */
+  .respostas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px; margin: 0; }
+  .respostas dt { margin-bottom: 6px; font-size: 20px; font-weight: 700; }
+  .respostas dd { margin: 0; color: var(--apagado); font-size: 17px; text-wrap: pretty; }
+  kbd { padding: 2px 8px; border-radius: 6px; border: 1px solid var(--linha-forte); background: rgba(255, 255, 255, 0.08); color: var(--texto); font: 600 14px "Inter", sans-serif; }
+  @media (max-width: 720px) { .respostas { grid-template-columns: 1fr; } }
+  .destaque { margin: 0 0 32px; }
+  .destaque img { width: 100%; border-radius: var(--raio); border: 1px solid var(--linha-forte); }
+  .destaque figcaption { margin-top: 12px; color: var(--apagado); font-size: 15px; }
+  .destaque figcaption b { color: var(--texto); }
+
   /* Duas telas da partida lado a lado */
   .partidas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
   .partidas figure { margin: 0; }
@@ -173,10 +196,11 @@
   <div class="caixa">
     <a class="marca" href="#"><img src="img/logo.svg" alt="" width="32" height="32"><span>Braia Edition</span></a>
     <nav aria-label="Seções">
-      <a href="#salas">Salas</a>
+      <a href="#mesmo-jogo">Mesmo HaxBall</a>
+      <a href="#modo-3d">Modo 3D</a>
+      <a href="#skins">Skins</a>
+      <a href="#interface">Interface</a>
       <a href="#video">Vídeo</a>
-      <a href="#recursos">Recursos</a>
-      <a href="#partida">Partida</a>
       <a href="#instalar">Instalar</a>
     </nav>
     <a class="botao cheio" href="#instalar">Baixar</a>
@@ -187,8 +211,8 @@
   <section class="capa">
     <div class="caixa">
       <span class="selo"><i></i><b>Versão <span data-versao>nova</span></b> · Windows, Linux e Android</span>
-      <h1>O HaxBall <em>leve</em> que faltava</h1>
-      <p class="sub">Um app feito do zero, sem navegador por baixo: abre na hora, roda liso em qualquer PC ou celular Android e traz a lista de salas, os replays e o chat que o HaxBall não tem.</p>
+      <h1>O HaxBall que você já joga, <em>agora em 3D</em></h1>
+      <p class="sub">Não é um jogo novo: são as mesmas salas, a mesma física e os mesmos amigos. Você só escolhe ver a partida em 3D ou no 2D de sempre.</p>
       <div class="acoes">
         <a class="botao cheio" id="btn-principal" data-baixar="exe" href="https://github.com/scard35/Haxball-Braia-edition/releases/latest">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>
@@ -221,27 +245,96 @@
           </div>
         </div>
       </div>
-      <p class="nota">Grátis · Windows 10 e 11 · Ubuntu, Mint, Debian e Arch · Android 7+</p>
+      <p class="nota">Grátis · 3D no Windows e no Linux · No Android, em 2D</p>
 
-      <div class="tela">
-        <div class="janela" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="img/tela-nick.webp" width="1600" height="900" fetchpriority="high"
-          alt="Tela de escolher o nick do Haxball Braia Edition, com a logo dourada e o wallpaper do Kroos no Real Madrid">
+      <div class="comparar" id="comparar">
+        <img src="img/jogada-3d.webp" width="1920" height="1080" fetchpriority="high"
+          alt="Uma jogada no modo 3D: jogadores correndo no estádio com a torcida em volta">
+        <img class="lado-2d" src="img/jogada-2d.webp" width="1920" height="1080"
+          alt="A mesma jogada no HaxBall 2D, com cada jogador no mesmo lugar do campo">
+        <span class="etiqueta esq" aria-hidden="true">2D</span><span class="etiqueta dir" aria-hidden="true">3D</span>
+        <span class="divisa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar a mesma jogada em 2D e em 3D">
+      </div>
+      <p class="nota">A mesma jogada, no mesmo instante. Arraste para comparar.</p>
+    </div>
+  </section>
+
+  <section id="mesmo-jogo">
+    <div class="caixa">
+      <div class="titulo-secao surge">
+        <small>Não é um jogo novo</small>
+        <h2>É o HaxBall, visto de outro jeito</h2>
+        <p>O modo 3D muda o que aparece na sua tela. A partida continua a mesma para todo mundo.</p>
+      </div>
+      <dl class="respostas">
+        <div class="surge"><dt>Em quais salas funciona?</dt><dd>Nas salas normais do HaxBall. Entre pela lista ou cole o link, como sempre.</dd></div>
+        <div class="surge"><dt>Meus amigos precisam do app?</dt><dd>Não. Eles jogam no site, em 2D, e você joga em 3D na mesma partida.</dd></div>
+        <div class="surge"><dt>Muda o jeito de jogar?</dt><dd>Não. A física, os mapas e o chute são os mesmos. Ninguém ganha vantagem.</dd></div>
+        <div class="surge"><dt>E se eu preferir o 2D?</dt><dd>Aperte <kbd>F2</kbd> no meio da partida para ligar ou desligar o 3D.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="modo-3d">
+    <div class="caixa">
+      <div class="titulo-secao surge">
+        <small>Modo 3D</small>
+        <h2>Entre no estádio</h2>
+        <p>Torcida, bandeiras e sinalizadores em volta do campo. São três estádios e sete câmeras, da transmissão de TV à primeira pessoa.</p>
+      </div>
+      <figure class="destaque surge">
+        <img src="img/3d-terceira.webp" width="1600" height="900" loading="lazy" alt="Câmera atrás do jogador, de frente para o gol, com a arquibancada lotada">
+        <figcaption><b>Terceira pessoa.</b> A câmera vai atrás do seu jogador. Troque de câmera com F5.</figcaption>
+      </figure>
+      <div class="partidas">
+        <figure class="surge">
+          <img src="img/3d-bola.webp" width="1280" height="720" loading="lazy" alt="Câmera perto da bola, com jogadores dos dois times correndo">
+          <figcaption><b>Câmera na bola.</b> Perto do lance, o tempo todo.</figcaption>
+        </figure>
+        <figure class="surge">
+          <img src="img/3d-carros.webp" width="1280" height="720" loading="lazy" alt="Partida com carros no lugar dos jogadores e rastro de fogo na bola">
+          <figcaption><b>De carro.</b> Os jogadores viram carros, com rastro na bola.</figcaption>
+        </figure>
+        <figure class="surge">
+          <img src="img/3d-gol.webp" width="1280" height="720" loading="lazy" alt="Comemoração de gol com explosão, jogadores no ar e o painel do campo escrito gol">
+          <figcaption><b>Gol com explosão.</b> Escolha entre confete, explosão e tornado.</figcaption>
+        </figure>
+        <figure class="surge">
+          <img src="img/3d-templo.webp" width="1280" height="720" loading="lazy" alt="Personagem samurai no estádio Templo, com arquibancada de dois andares">
+          <figcaption><b>Estádio Templo.</b> Com o personagem Samurai em campo.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section id="salas">
+  <section id="skins">
     <div class="caixa">
       <div class="titulo-secao surge">
-        <small>Salas</small>
-        <h2>Ache a sala certa em segundos</h2>
-        <p>Busca, favoritas, distância até cada sala e a sala em destaque no topo.</p>
+        <small>Skins</small>
+        <h2>Escolha quem entra em campo</h2>
+        <p>15 personagens, 14 carros, 14 discos e 9 bolas, todos liberados de graça. Por enquanto, as skins aparecem só na sua tela.</p>
+      </div>
+      <div class="tela surge" style="margin-top:0">
+        <img src="img/skins.webp" width="1464" height="894" loading="lazy" alt="Menu de skins do app com os 15 personagens">
+      </div>
+    </div>
+  </section>
+
+  <section id="interface">
+    <div class="caixa">
+      <div class="titulo-secao surge">
+        <small>Interface nova</small>
+        <h2>Ache a sala e jogue</h2>
+        <p>Salas, skins, campeonatos e replays num menu só, em cinco cores.</p>
       </div>
       <div class="tela surge" style="margin-top:0">
         <div class="janela" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="img/tela-salas.webp" width="1600" height="900" loading="lazy"
-          alt="Lista de salas com busca, favoritas e a distância de cada sala, sobre o wallpaper do Kroos">
+        <img src="img/hub-inicio.webp" width="1920" height="1080" loading="lazy" alt="Tela de início do app, com o modo 3D, salas em destaque e skins">
+      </div>
+      <div class="tela surge" style="margin-top:28px">
+        <div class="janela" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="img/hub-salas.webp" width="1920" height="1080" loading="lazy" alt="Lista de salas com busca, filtros e a distância de cada sala">
       </div>
     </div>
   </section>
@@ -251,7 +344,7 @@
       <div class="titulo-secao surge">
         <small>Demonstração</small>
         <h2>Veja funcionando</h2>
-        <p>Do nick à partida em um minuto: wallpapers, lista de salas, configurações e jogo.</p>
+        <p>O vídeo do modo 3D está a caminho. Este ainda mostra a versão anterior do app.</p>
       </div>
       <div class="tela surge" style="margin-top:0">
         <div class="janela" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -267,7 +360,7 @@
     <div class="caixa">
       <div class="titulo-secao surge">
         <small>Recursos</small>
-        <h2>Tudo o que faltava no HaxBall</h2>
+        <h2>E o que faltava no HaxBall</h2>
         <p>Pensado para quem joga todo dia: menos tempo procurando sala, mais tempo em campo.</p>
       </div>
       <div class="grade">
@@ -277,7 +370,7 @@
         </article>
         <article class="cartao surge">
           <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
-          <h3>Lista de salas melhor</h3><p>Busca sem ligar para acentos, favoritas, distância até a sala e link direto no topo.</p>
+          <h3>Salas do HaxBall</h3><p>A lista oficial, com busca, favoritas, distância até a sala e link direto no topo.</p>
         </article>
         <article class="cartao surge">
           <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></div>
@@ -314,9 +407,9 @@
   <section id="partida">
     <div class="caixa">
       <div class="titulo-secao surge">
-        <small>Partida</small>
-        <h2>Joga igual. Fica mais bonito.</h2>
-        <p>As mesmas salas e a mesma física do HaxBall, com uma tela de gol nova e o campo do jeito que você preferir.</p>
+        <small>Modo 2D</small>
+        <h2>O 2D de sempre continua aqui</h2>
+        <p>Com uma tela de gol nova e o campo do jeito que você preferir.</p>
       </div>
       <div class="partidas">
         <figure class="surge">
@@ -336,7 +429,7 @@
       <div class="titulo-secao surge">
         <small>Instalar</small>
         <h2>Pronto em um minuto</h2>
-        <p>Baixe o instalador do seu sistema. O link sempre traz a versão mais nova.</p>
+        <p>Os botões baixam a versão mais nova, já com o modo 3D no Windows e no Linux. PC sem placa de vídeo? Use a <a href="https://github.com/scard35/Haxball-Braia-edition/releases/latest">versão Lite</a>, menor e só em 2D.</p>
       </div>
       <div class="sistemas">
         <div class="sistema surge">
@@ -370,7 +463,7 @@
           <ol>
             <li>Baixe o arquivo <code>.apk</code> e abra no celular.</li>
             <li>Se o Android avisar, permita <b>Instalar apps desconhecidos</b> para o navegador ou gerenciador de arquivos.</li>
-            <li>Toque em <b>Instalar</b> — o app aparece como <b>Haxball Mobile</b> (joystick touch e câmera dinâmica).</li>
+            <li>Toque em <b>Instalar</b> — o app aparece como <b>Haxball Mobile</b> (em 2D, com joystick na tela).</li>
           </ol>
           <a class="botao vidro" data-baixar="apk" href="https://github.com/scard35/Haxball-Braia-edition/releases/latest">Baixar para Android</a>
         </div>
@@ -387,6 +480,15 @@
 </footer>
 
 <script>
+  // Comparação 2D e 3D da capa.
+  (() => {
+    const caixa = document.getElementById("comparar");
+    const controle = caixa.querySelector("input");
+    const mover = () => caixa.style.setProperty("--corte", controle.value + "%");
+    controle.addEventListener("input", mover);
+    mover();
+  })();
+
   // Reconhece o sistema do usuário para destacar o botão principal e jogar o resto em "Mais opções".
   (() => {
     const ROTULOS = {
@@ -474,7 +576,7 @@
   fetch("https://api.github.com/repos/scard35/Haxball-Braia-edition/releases/latest")
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then(async (release) => {
-      const findIn = (rel, ext) => (rel.assets || []).find((a) => a.name.endsWith("." + ext));
+      const findIn = (rel, ext) => (rel.assets || []).find((a) => a.name.endsWith("." + ext) && !/-lite[-_]/i.test(a.name));
       const links = [...document.querySelectorAll("[data-baixar]")];
       const missing = new Set();
       for (const link of links) {
