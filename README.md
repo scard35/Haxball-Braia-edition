@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://scard35.github.io/Haxball-Braia-edition/"><img src="imagens/capa.jpg" alt="Haxball Braia Edition: o HaxBall que você já joga, agora em 3D" width="100%"></a>
+  <a href="https://scard35.github.io/Haxball-Braia-edition/"><img src="imagens/capa-2.jpg" alt="Haxball Braia Edition: o HaxBall que você já joga, agora em 3D" width="100%"></a>
 </p>
 
 <h3 align="center">
